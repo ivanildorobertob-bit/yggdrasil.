@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco - Minhas Finanças</title>
+  <link rel="stylesheet" href="menu-lateral.css">
+  <link rel="stylesheet" href="banco.css">
+</head>
+<body>
+  <section id="tela-banco" class="banco-container">
+    <header class="banco-topo">
+      <div>
+        <h1>Banco</h1>
+        <p>Central do que você tem, do que rendeu e do que deve</p>
+      </div>
+
+      <div class="banco-controles">
+        <div class="filtro-mes">
+          <label for="banco-mes-ref">Mês de referência</label>
+          <input type="month" id="banco-mes-ref">
+        </div>
+        <button type="button" id="banco-btn-mes-atual" class="banco-btn">Este mês</button>
+        <button type="button" id="banco-btn-voltar" class="banco-btn">← Voltar</button>
+      </div>
+    </header>
+
+    <div class="banco-grid-principal">
+      <article class="banco-card">
+        <span class="banco-card-titulo">Tudo que Tenho (Aplicado)</span>
+        <strong id="banco-total-aplicado" class="banco-valor-destaque">R$ 0,00</strong>
+        <div class="banco-subvalores">
+          <span>PicPay: <strong id="banco-aplicado-picpay">R$ 0,00</strong></span>
+          <span>RecargaPay: <strong id="banco-aplicado-recargapay">R$ 0,00</strong></span>
+        </div>
+      </article>
+
+      <article class="banco-card">
+        <span class="banco-card-titulo">Rendimento Total</span>
+        <strong id="banco-rendimento-total" class="banco-valor-positivo">+ R$ 0,00</strong>
+        <div class="banco-subvalores">
+          <span>PicPay: <strong id="banco-rendimento-picpay">+ R$ 0,00</strong></span>
+          <span>RecargaPay: <strong id="banco-rendimento-recargapay">+ R$ 0,00</strong></span>
+        </div>
+      </article>
+
+      <article class="banco-card">
+        <span class="banco-card-titulo">Tudo que Devo (Compromissos)</span>
+        <strong id="banco-total-devo" class="banco-valor-negativo">R$ 0,00</strong>
+        <div class="banco-subvalores">
+          <span>Cartão no mês: <strong id="banco-devo-cartao">R$ 0,00</strong></span>
+          <span>Empréstimos: <strong id="banco-devo-emprestimos">R$ 0,00</strong></span>
+        </div>
+      </article>
+
+      <article class="banco-card">
+        <span class="banco-card-titulo">Posição Líquida Estimada</span>
+        <strong id="banco-posicao-liquida" class="banco-valor-destaque">R$ 0,00</strong>
+        <p class="banco-card-nota">Total aplicado menos total de dívidas/compromissos</p>
+      </article>
+    </div>
+
+    <article class="banco-card banco-card-cartoes">
+      <h2 class="banco-secao-titulo">Resumo por cartão de crédito</h2>
+      <div class="banco-cartoes-grid">
+        <div class="banco-cartao-item">
+          <span>ST • 7250</span>
+          <strong id="banco-cartao-st" class="banco-valor-negativo">R$ 0,00</strong>
+        </div>
+        <div class="banco-cartao-item">
+          <span>PP • 3023</span>
+          <strong id="banco-cartao-pp" class="banco-valor-negativo">R$ 0,00</strong>
+        </div>
+        <div class="banco-cartao-item">
+          <span>MP • 2967</span>
+          <strong id="banco-cartao-mp" class="banco-valor-negativo">R$ 0,00</strong>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script src="menu-lateral.js"></script>
+  <script src="banco-completo.js"></script>
+</body>
+</html>

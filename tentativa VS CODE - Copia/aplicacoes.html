@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplicação e rendimento</title>
+  <link rel="stylesheet" href="menu-lateral.css">
+  <link rel="stylesheet" href="aplicacoes.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <div>
+        <h1>Aplicação e rendimento</h1>
+        <p>Saldo aplicado por banco e rendimento diário</p>
+      </div>
+
+      <div class="acoes-topo">
+        <div class="filtro-mes-box">
+          <label for="filtro-mes">Mês de referência</label>
+          <div class="filtro-mes-controles">
+            <input type="month" id="filtro-mes">
+            <button type="button" id="btn-mes-atual" class="btn-secundario">Este mês</button>
+          </div>
+        </div>
+        <button type="button" id="btn-voltar" class="btn-voltar">← Voltar</button>
+      </div>
+    </header>
+
+    <!-- Resumo: Total Aplicado e Rendimento Total (ambos divididos por banco) -->
+    <section class="grid-resumo">
+      <div class="card-resumo">
+        <span class="label-resumo">Total Aplicado</span>
+        <strong id="total-aplicado" class="valor-resumo">R$ 0,00</strong>
+        <div class="divisao-bancos">
+          <span class="banco-pill">PicPay: <strong id="saldo-picpay">R$ 0,00</strong></span>
+          <span class="banco-pill">RecargaPay: <strong id="saldo-recargapay">R$ 0,00</strong></span>
+        </div>
+      </div>
+
+      <div class="card-resumo">
+        <span class="label-resumo">Rendimento Total</span>
+        <strong id="rendimento-total" class="valor-resumo destaque-verde">+ R$ 0,00</strong>
+        <div class="divisao-bancos">
+          <span class="banco-pill">PicPay: <strong id="rendimento-picpay">+ R$ 0,00</strong></span>
+          <span class="banco-pill">RecargaPay: <strong id="rendimento-recargapay">+ R$ 0,00</strong></span>
+        </div>
+        <small id="rendimento-mes" class="sub-resumo">No mês: + R$ 0,00</small>
+      </div>
+    </section>
+
+    <!-- Formulário de atualização / lançamento -->
+    <section class="bloco">
+      <h3 class="titulo-bloco">Registrar ou atualizar banco</h3>
+
+      <form id="form-aplicacao">
+        <div class="linha-form alinhar-baixo">
+          <div class="campo campo-banco">
+            <label for="banco">BANCO</label>
+            <select id="banco" required>
+              <option value="PicPay">PicPay</option>
+              <option value="RecargaPay">RecargaPay</option>
+            </select>
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="valor-aplicado">VALOR APLICADO (R$)</label>
+            <input type="number" id="valor-aplicado" placeholder="0,00" step="0.01">
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="rendeu-dia">RENDEU NO DIA (R$)</label>
+            <input type="number" id="rendeu-dia" placeholder="0,00" step="0.01">
+          </div>
+
+          <div class="campo campo-data">
+            <label for="data-rendimento">DATA</label>
+            <input type="date" id="data-rendimento" required>
+          </div>
+
+          <button type="submit" class="btn-salvar">Salvar banco</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Histórico de aplicações e rendimentos -->
+    <section class="bloco">
+      <div class="topo-lista">
+        <div>
+          <h3 class="titulo-bloco" style="margin-bottom: 2px;">Histórico</h3>
+          <small id="legenda-mes" class="legenda-lista"></small>
+        </div>
+        <span class="legenda-lista">Lançamentos de aplicação e rendimento por data e banco</span>
+      </div>
+
+      <div class="cabecalho-historico">
+        <span class="col-tipo">AÇÃO</span>
+        <span class="col-banco">BANCO</span>
+        <span class="col-data">DATA</span>
+        <span class="col-valor-rendimento">VALOR</span>
+        <span class="espaco-acoes-head" aria-hidden="true"></span>
+      </div>
+
+      <ul id="lista-rendimentos"></ul>
+    </section>
+  </main>
+
+  <!-- Modal de edição -->
+  <div id="modal-editar" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <h3 id="titulo-modal-editar">Editar lançamento</h3>
+        <button type="button" id="btn-fechar-modal" class="btn-fechar-modal" title="Fechar">✕</button>
+      </div>
+
+      <form id="form-editar">
+        <div class="linha-form">
+          <div class="campo campo-banco">
+            <label for="edit-tipo">AÇÃO</label>
+            <select id="edit-tipo" required>
+              <option value="aplicacao">Aplicação</option>
+              <option value="rendimento">Rendimento</option>
+            </select>
+          </div>
+
+          <div class="campo campo-banco">
+            <label for="edit-banco">BANCO</label>
+            <select id="edit-banco" required>
+              <option value="PicPay">PicPay</option>
+              <option value="RecargaPay">RecargaPay</option>
+            </select>
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="edit-valor">VALOR (R$)</label>
+            <input type="number" id="edit-valor" step="0.01" required>
+          </div>
+
+          <div class="campo campo-data">
+            <label for="edit-data">DATA</label>
+            <input type="date" id="edit-data" required>
+          </div>
+        </div>
+
+        <div class="modal-acoes">
+          <button type="button" id="btn-cancelar-edicao" class="btn-secundario">Cancelar</button>
+          <button type="submit" class="btn-salvar">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="menu-lateral.js"></script>
+  <script src="aplicacoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empréstimos - Minhas Finanças</title>
+  <link rel="stylesheet" href="menu-lateral.css">
+  <link rel="stylesheet" href="emprestimo.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <div>
+        <h1>Empréstimos</h1>
+        <p>Controle de contratos, bancos e parcelas individuais</p>
+      </div>
+
+      <button type="button" id="btn-voltar-emprestimo" class="btn-voltar">← Voltar</button>
+    </header>
+
+    <!-- Resumo -->
+    <section class="grid-resumo">
+      <div class="card-resumo">
+        <span class="label-resumo">Total Emprestado</span>
+        <strong id="total-emprestado" class="valor-resumo">R$ 0,00</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span class="label-resumo">Total Pago</span>
+        <strong id="total-pago" class="valor-resumo destaque-verde">R$ 0,00</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span class="label-resumo">Saldo Devedor</span>
+        <strong id="saldo-devedor" class="valor-resumo">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <!-- Novo empréstimo -->
+    <section class="bloco">
+      <h3 class="titulo-bloco">Novo empréstimo</h3>
+
+      <form id="form-emprestimo">
+        <div class="linha-form">
+          <div class="campo campo-grande">
+            <label for="descricao-emprestimo">DESCRIÇÃO DO EMPRÉSTIMO</label>
+            <input type="text" id="descricao-emprestimo" placeholder="Ex.: Empréstimo pessoal" required>
+          </div>
+
+          <div class="campo">
+            <label for="banco-emprestimo">BANCO</label>
+            <select id="banco-emprestimo" required>
+              <option value="Mercado Pago">Mercado Pago</option>
+              <option value="PicPay">PicPay</option>
+              <option value="RecargaPay">RecargaPay</option>
+              <option value="Nubank">Nubank</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="campo campo-data">
+            <label for="data-emprestimo">DATA INICIAL</label>
+            <input type="date" id="data-emprestimo" required>
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="valor-emprestimo">VALOR TOTAL (R$)</label>
+            <input type="number" id="valor-emprestimo" placeholder="0,00" step="0.01" min="0.01" required>
+          </div>
+
+          <div class="campo campo-parcelas">
+            <label for="parcelas-emprestimo">PARCELAS</label>
+            <input type="number" id="parcelas-emprestimo" value="1" min="1" max="120" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-salvar">Lançar empréstimo</button>
+      </form>
+    </section>
+
+    <!-- Lista de empréstimos e parcelas editáveis -->
+    <section class="bloco">
+      <h3 class="titulo-bloco">Contratos e parcelas</h3>
+      <ul id="lista-emprestimos"></ul>
+    </section>
+  </main>
+
+  <!-- Modal para editar uma parcela específica -->
+  <div id="modal-parcela" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-parcela">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <h3 id="titulo-modal-parcela">Editar parcela</h3>
+        <button type="button" id="btn-fechar-modal-parcela" class="btn-fechar-modal" title="Fechar">✕</button>
+      </div>
+
+      <form id="form-editar-parcela">
+        <p id="info-parcela-modal" class="info-parcela-modal"></p>
+
+        <div class="linha-form">
+          <div class="campo">
+            <label for="edit-parcela-valor">VALOR DA PARCELA (R$)</label>
+            <input type="number" id="edit-parcela-valor" step="0.01" min="0" required>
+          </div>
+
+          <div class="campo">
+            <label for="edit-parcela-vencimento">VENCIMENTO</label>
+            <input type="date" id="edit-parcela-vencimento" required>
+          </div>
+
+          <div class="campo">
+            <label for="edit-parcela-status">STATUS</label>
+            <select id="edit-parcela-status">
+              <option value="pendente">Pendente</option>
+              <option value="paga">Paga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-acoes">
+          <button type="button" id="btn-cancelar-parcela" class="btn-secundario">Cancelar</button>
+          <button type="submit" class="btn-salvar">Salvar parcela</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="armazenamento-conta.js"></script>
+  <script src="menu-lateral.js"></script>
+  <script src="emprestimo.js"></script>
+</body>
+</html>

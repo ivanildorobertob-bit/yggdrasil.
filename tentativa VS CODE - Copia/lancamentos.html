@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lançamentos do mês</title>
+  <link rel="stylesheet" href="menu-lateral.css">
+  <link rel="stylesheet" href="lancamentos.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <div>
+        <h1 id="titulo-pagina">Lançamentos do mês</h1>
+        <p>Adicione suas compras e despesas</p>
+      </div>
+
+      <div class="acoes-topo">
+        <div class="filtro-mes-box">
+          <label for="filtro-mes">Mês de referência</label>
+          <div class="filtro-mes-controles">
+            <input type="month" id="filtro-mes">
+            <button type="button" id="btn-mes-atual" class="btn-secundario">Este mês</button>
+          </div>
+        </div>
+        <button type="button" id="btn-voltar" class="btn-voltar">← Voltar</button>
+      </div>
+    </header>
+
+    <!-- Formulário -->
+    <section class="bloco">
+      <h3 class="titulo-bloco">Novo lançamento</h3>
+
+      <form id="form-transacao">
+        <div class="linha-form">
+          <div class="campo campo-grande">
+            <label for="descricao">COMPRA / DESPESA</label>
+            <input type="text" id="descricao" placeholder="Ex.: Almoço com cliente" required>
+          </div>
+
+          <div class="campo campo-data">
+            <label for="data-compra">DATA DA COMPRA</label>
+            <input type="date" id="data-compra" required>
+          </div>
+
+          <div class="campo">
+            <label for="classe">CLASSE</label>
+            <select id="classe">
+              <option value="">Selecione uma classe...</option>
+              <option value="LANCHES E REFEIÇÕES">LANCHES E REFEIÇÕES</option>
+              <option value="TRANSPORTE">TRANSPORTE</option>
+              <option value="MERCADO LIVRE">MERCADO LIVRE</option>
+              <option value="SHOPPE">SHOPPE</option>
+              <option value="CARTÃO DE CREDITO">CARTÃO DE CREDITO</option>
+              <option value="INTERNETE">INTERNETE</option>
+              <option value="ALIMENTAÇÃO">ALIMENTAÇÃO</option>
+              <option value="JOGOS">JOGOS</option>
+              <option value="COFRINHO">COFRINHO</option>
+              <option value="DESPESAS MEDICAS">DESPESAS MEDICAS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="linha-form alinhar-baixo">
+          <div class="campo campo-cartao">
+            <label for="cartao">CARTÃO</label>
+            <select id="cartao">
+              <option value="">Sem cartão</option>
+              <option value="ST - 7250">ST - 7250</option>
+              <option value="PP - 3023">PP - 3023</option>
+              <option value="MP - 2987">MP - 2987</option>
+            </select>
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="valor">VALOR (R$)</label>
+            <input type="number" id="valor" placeholder="0,00" step="0.01" min="0.01" required>
+          </div>
+
+          <div class="campo campo-parcela">
+            <label>PARCELAMENTO</label>
+            <div class="box-parcela">
+              <label class="checkbox-label">
+                <input type="checkbox" id="compra-parcelada">
+                <span>COMPRA PARCELADA</span>
+              </label>
+
+              <select id="qtd-parcelas" class="oculto">
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+                <option value="4">4x</option>
+                <option value="5">5x</option>
+                <option value="6">6x</option>
+                <option value="7">7x</option>
+                <option value="8">8x</option>
+                <option value="9">9x</option>
+                <option value="10">10x</option>
+                <option value="11">11x</option>
+                <option value="12">12x</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-lancar">Lançar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Histórico filtrado pelo mês e cartão -->
+    <section class="bloco">
+      <div class="topo-historico">
+        <div class="historico-titulo-grupo">
+          <div>
+            <h3 class="titulo-bloco" style="margin-bottom: 2px;">Histórico</h3>
+            <small id="legenda-mes" class="legenda-mes"></small>
+          </div>
+
+          <div class="filtro-cartao-box">
+            <label for="filtro-cartao">Cartão</label>
+            <select id="filtro-cartao">
+              <option value="TODOS">Todos os cartões</option>
+              <option value="ST - 7250">ST - 7250</option>
+              <option value="PP - 3023">PP - 3023</option>
+              <option value="MP - 2987">MP - 2987</option>
+              <option value="SEM_CARTAO">Sem cartão</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="total-geral">Total do mês: <strong id="total-saidas">R$ 0,00</strong></span>
+      </div>
+
+      <div class="cabecalho-historico">
+        <span class="col-titulo">COMPRA / DESPESA</span>
+        <span class="col-data">DATA</span>
+        <span class="col-classe">CLASSE</span>
+        <span class="col-cartao">CARTÃO</span>
+        <span class="col-valor">VALOR</span>
+        <span class="espaco-acoes-head" aria-hidden="true"></span>
+      </div>
+
+      <ul id="lista-transacoes"></ul>
+    </section>
+  </main>
+
+  <!-- Modal de edição -->
+  <div id="modal-editar" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <h3 id="titulo-modal-editar">Editar lançamento</h3>
+        <button type="button" id="btn-fechar-modal" class="btn-fechar-modal" title="Fechar">✕</button>
+      </div>
+
+      <form id="form-editar">
+        <div class="linha-form">
+          <div class="campo campo-grande">
+            <label for="edit-descricao">COMPRA / DESPESA</label>
+            <input type="text" id="edit-descricao" required>
+          </div>
+
+          <div class="campo campo-data">
+            <label for="edit-data">DATA DA COMPRA</label>
+            <input type="date" id="edit-data" required>
+          </div>
+        </div>
+
+        <div class="linha-form">
+          <div class="campo">
+            <label for="edit-classe">CLASSE</label>
+            <select id="edit-classe">
+              <option value="">Selecione uma classe...</option>
+              <option value="LANCHES E REFEIÇÕES">LANCHES E REFEIÇÕES</option>
+              <option value="TRANSPORTE">TRANSPORTE</option>
+              <option value="MERCADO LIVRE">MERCADO LIVRE</option>
+              <option value="SHOPPE">SHOPPE</option>
+              <option value="CARTÃO DE CREDITO">CARTÃO DE CREDITO</option>
+              <option value="INTERNETE">INTERNETE</option>
+              <option value="ALIMENTAÇÃO">ALIMENTAÇÃO</option>
+              <option value="JOGOS">JOGOS</option>
+              <option value="COFRINHO">COFRINHO</option>
+              <option value="DESPESAS MEDICAS">DESPESAS MEDICAS</option>
+            </select>
+          </div>
+
+          <div class="campo campo-cartao">
+            <label for="edit-cartao">CARTÃO</label>
+            <select id="edit-cartao">
+              <option value="">Sem cartão</option>
+              <option value="ST - 7250">ST - 7250</option>
+              <option value="PP - 3023">PP - 3023</option>
+              <option value="MP - 2987">MP - 2987</option>
+            </select>
+          </div>
+
+          <div class="campo campo-valor">
+            <label for="edit-valor">VALOR (R$)</label>
+            <input type="number" id="edit-valor" step="0.01" min="0.01" required>
+          </div>
+        </div>
+
+        <div class="linha-form alinhar-baixo">
+          <div class="campo campo-parcela">
+            <label>PARCELAMENTO</label>
+            <div class="box-parcela">
+              <label class="checkbox-label">
+                <input type="checkbox" id="edit-parcelada">
+                <span>COMPRA PARCELADA</span>
+              </label>
+
+              <select id="edit-qtd-parcelas" class="oculto">
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+                <option value="4">4x</option>
+                <option value="5">5x</option>
+                <option value="6">6x</option>
+                <option value="7">7x</option>
+                <option value="8">8x</option>
+                <option value="9">9x</option>
+                <option value="10">10x</option>
+                <option value="11">11x</option>
+                <option value="12">12x</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-acoes">
+            <button type="button" id="btn-cancelar-edicao" class="btn-secundario">Cancelar</button>
+            <button type="submit" class="btn-lancar">Salvar alterações</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="menu-lateral.js"></script>
+  <script src="lancamentos.js"></script>
+</body>
+</html>
