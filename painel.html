@@ -14,14 +14,14 @@
         <div class="avatar-circulo">
           <img
             id="foto-perfil-img"
-            src="foto-perfil.jpeg"
+            src=""
             alt=""
             class="avatar-img"
           >
-          <span id="avatar-iniciais" class="avatar-iniciais">IV</span>
+          <span id="avatar-iniciais" class="avatar-iniciais">US</span>
         </div>
         <div>
-          <h1>Olá, Ivan</h1>
+          <h1 id="titulo-boas-vindas">Olá, Usuário</h1>
           <p>Escolha por onde começar.</p>
         </div>
       </div>
@@ -109,32 +109,5 @@
   <script src="armazenamento-conta.js"></script>
   <script src="menu-lateral.js"></script>
   <script src="painel.js"></script>
-  <script>
-    (function () {
-      const imgPerfil = document.getElementById('foto-perfil-img');
-      const iniciaisEl = document.getElementById('avatar-iniciais');
-
-      if (imgPerfil && iniciaisEl) {
-        function mostrarIniciais() {
-          imgPerfil.style.display = 'none';
-          iniciaisEl.style.display = 'flex';
-        }
-
-        iniciaisEl.style.display = 'none';
-        imgPerfil.addEventListener('error', mostrarIniciais);
-
-        if (!imgPerfil.getAttribute('src') || (imgPerfil.complete && imgPerfil.naturalWidth === 0)) {
-          mostrarIniciais();
-        }
-      }
-
-      const btnSair = document.getElementById('btn-sair');
-      if (btnSair) {
-        btnSair.addEventListener('click', () => {
-          window.location.href = 'login.html';
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
