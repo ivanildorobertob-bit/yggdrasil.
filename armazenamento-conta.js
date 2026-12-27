@@ -91,6 +91,12 @@
     return conta && conta.uid ? conta.uid : null;
   }
 
+  function obterAccountId() {
+    const conta = obterContaAtiva();
+    if (conta && conta.accountId) return String(conta.accountId);
+    return "";
+  }
+
   function obterChavePorConta(chaveBase) {
     const conta = obterContaAtiva();
     const idConta = conta && conta.accountId ? String(conta.accountId) : "conta_sem_sessao";
@@ -113,17 +119,16 @@
     localStorage.setItem(obterChavePorConta(chaveBase), JSON.stringify(dados));
 
     // 2) Nuvem (em segundo plano)
-    sincronizarParaNuvem(chaveBase, dados).catch((err) => {
+    salvarDadosContaAsync(chaveBase, dados).catch((err) => {
       console.warn("[ArmazenamentoConta] Falha ao salvar na nuvem:", err);
     });
   }
 
-  async function sincronizarParaNuvem(chaveBase, dados) {
+  async function salvarDadosContaAsync(chaveBase, dados) {
     await iniciarFirebase();
     const uid = obterUid();
     if (!uid || !db) {
-      console.warn("[ArmazenamentoConta] Sem uid — não enviou para a nuvem.");
-      return;
+      throw new Error("[ArmazenamentoConta] Sem uid autenticado.");
     }
 
     await db
@@ -134,10 +139,17 @@
       .set(
         {
           data: dados,
+          accountId: obterAccountId() || null,
           updatedAt: global.firebase.firestore.FieldValue.serverTimestamp()
         },
         { merge: true }
       );
+
+    localStorage.setItem(obterChavePorConta(chaveBase), JSON.stringify(dados));
+  }
+
+  async function sincronizarParaNuvem(chaveBase, dados) {
+    await salvarDadosContaAsync(chaveBase, dados);
   }
 
   async function puxarDaNuvem(chaveBase, valorPadrao = []) {
@@ -160,10 +172,51 @@
           return remoto;
         }
       }
+
+      const chaveCache = obterChavePorConta(chaveBase);
+      const brutoCache =
+        localStorage.getItem(chaveCache) || localStorage.getItem(chaveBase);
+      if (brutoCache) {
+        try {
+          const local = JSON.parse(brutoCache);
+          localStorage.setItem(chaveCache, JSON.stringify(local));
+          await db
+            .collection("usuarios")
+            .doc(uid)
+            .collection("dados")
+            .doc(chaveBase)
+            .set(
+              {
+                data: local,
+                accountId: obterAccountId() || null,
+                updatedAt: global.firebase.firestore.FieldValue.serverTimestamp()
+              },
+              { merge: true }
+            );
+          return local;
+        } catch (err) {
+          console.warn("[ArmazenamentoConta] Falha ao migrar dados locais:", err);
+        }
+      }
     } catch (err) {
       console.warn("[ArmazenamentoConta] Falha ao ler da nuvem:", err);
     }
     return lerDadosConta(chaveBase, valorPadrao);
+  }
+
+  async function lerDadosContaAsync(chaveBase, valorPadrao = []) {
+    return puxarDaNuvem(chaveBase, valorPadrao);
+  }
+
+  async function migrarCacheParaFirestore(chaves) {
+    await iniciarFirebase();
+    const lista = Array.isArray(chaves) ? chaves : [chaves];
+    for (const chave of lista) {
+      const cache = lerDadosConta(chave, null);
+      if (cache !== null) {
+        await salvarDadosContaAsync(chave, cache);
+      }
+    }
   }
 
   /** Chama no início de cada página (painel, lançamentos, etc.) */
@@ -194,9 +247,15 @@
   // Expõe a API (mesmos nomes de antes + extras)
   global.ArmazenamentoConta = {
     obterContaAtiva,
+    obterUid,
+    obterAccountId,
     obterChavePorConta,
     lerDadosConta,
+    lerDadosContaAsync,
     salvarDadosConta,
+    salvarDadosContaAsync,
+    sincronizarParaNuvem,
+    migrarCacheParaFirestore,
     sairParaLogin,
     puxarDaNuvem,
     sincronizarTudo,

@@ -388,5 +388,20 @@ if (formEditarParcela) {
   });
 }
 
-carregarEmprestimos();
-renderizarEmprestimos();
+async function iniciarSincronizacao() {
+  carregarEmprestimos();
+  renderizarEmprestimos();
+
+  if (window.ArmazenamentoConta) {
+    await window.ArmazenamentoConta.iniciarFirebase();
+    emprestimos = await window.ArmazenamentoConta.lerDadosContaAsync(CHAVE_EMPRESTIMOS_BASE, []);
+    emprestimos = Array.isArray(emprestimos)
+      ? emprestimos.map(normalizarEmprestimo)
+      : [];
+    renderizarEmprestimos();
+  }
+}
+
+iniciarSincronizacao().catch((erro) => {
+  console.warn("[Emprestimos] Falha ao sincronizar com Firestore:", erro);
+});

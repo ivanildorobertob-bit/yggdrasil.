@@ -17,6 +17,10 @@ if (cardAplicacao) {
 if (btnSair) {
   btnSair.addEventListener('click', () => {
     localStorage.removeItem('usuario_logado');
-    window.location.href = 'index.html';
+    if (window.ArmazenamentoConta) {
+      window.ArmazenamentoConta.sairParaLogin('index.html');
+    } else {
+      window.location.href = 'index.html';
+    }
   });
 }

@@ -336,5 +336,17 @@ if (formEditar) {
   });
 }
 
-carregarLancamentos();
-atualizarResumoELista();
+async function iniciarSincronizacao() {
+  carregarLancamentos();
+  atualizarResumoELista();
+
+  if (window.ArmazenamentoConta) {
+    await window.ArmazenamentoConta.iniciarFirebase();
+    lancamentos = await window.ArmazenamentoConta.lerDadosContaAsync(CHAVE_BANCOS_BASE, []);
+    atualizarResumoELista();
+  }
+}
+
+iniciarSincronizacao().catch((erro) => {
+  console.warn("[Aplicacoes] Falha ao sincronizar com Firestore:", erro);
+});

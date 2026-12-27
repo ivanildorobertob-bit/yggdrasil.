@@ -550,7 +550,24 @@
       inputMes.value = obterMesAtual();
     }
 
+    async function carregarDadosDaNuvem() {
+      if (window.ArmazenamentoConta) {
+        try {
+          await window.ArmazenamentoConta.iniciarFirebase();
+          await window.ArmazenamentoConta.sincronizarTudo([
+            'minhas_financas_credito',
+            'minhas_financas_lancamentos_bancos',
+            'minhas_financas_emprestimos'
+          ]);
+        } catch (erro) {
+          console.warn('[Banco] Falha ao sincronizar dados com Firestore:', erro);
+        }
+      }
+      calcularTotaisBanco();
+    }
+
     calcularTotaisBanco();
+    carregarDadosDaNuvem();
 
     if (inputMes) {
       inputMes.addEventListener('change', calcularTotaisBanco);
