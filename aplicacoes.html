@@ -27,8 +27,18 @@
       </div>
     </header>
 
-    <!-- Resumo: Total Aplicado e Rendimento Total (ambos divididos por banco) -->
+    <!-- Resumo: Valor Total, Total Aplicado e Rendimento Total -->
     <section class="grid-resumo">
+      <div class="card-resumo card-destaque-total">
+        <span class="label-resumo">Valor Total</span>
+        <strong id="valor-total-geral" class="valor-resumo">R$ 0,00</strong>
+        <div class="divisao-bancos">
+          <span class="banco-pill">PicPay: <strong id="total-picpay">R$ 0,00</strong></span>
+          <span class="banco-pill">RecargaPay: <strong id="total-recargapay">R$ 0,00</strong></span>
+        </div>
+        <small class="sub-resumo">Aplicado + Rendimento</small>
+      </div>
+
       <div class="card-resumo">
         <span class="label-resumo">Total Aplicado</span>
         <strong id="total-aplicado" class="valor-resumo">R$ 0,00</strong>
@@ -86,9 +96,20 @@
     <!-- Histórico de aplicações e rendimentos -->
     <section class="bloco">
       <div class="topo-lista">
-        <div>
-          <h3 class="titulo-bloco" style="margin-bottom: 2px;">Histórico</h3>
-          <small id="legenda-mes" class="legenda-lista"></small>
+        <div class="titulo-com-filtro">
+          <div>
+            <h3 class="titulo-bloco" style="margin-bottom: 2px;">Histórico</h3>
+            <small id="legenda-mes" class="legenda-lista"></small>
+          </div>
+
+          <div class="filtro-banco-box">
+            <label for="filtro-banco">Banco</label>
+            <select id="filtro-banco">
+              <option value="todos">Todos os bancos</option>
+              <option value="PicPay">PicPay</option>
+              <option value="RecargaPay">RecargaPay</option>
+            </select>
+          </div>
         </div>
         <span class="legenda-lista">Lançamentos de aplicação e rendimento por data e banco</span>
       </div>

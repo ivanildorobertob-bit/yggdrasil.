@@ -6,7 +6,11 @@
     style.id = 'estilo-banco-yggdrasil';
     style.textContent = `
       body {
-        background-color: #07060b;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.35), transparent 45%),
+          radial-gradient(circle at 20% 80%, rgba(88, 28, 135, 0.45), transparent 50%),
+          #0b0912;
         color: #f4f4f5;
         font-family: 'Segoe UI', Arial, sans-serif;
         margin: 0;
@@ -126,7 +130,7 @@
 
       .banco-topo p {
         font-size: 14px;
-        color: #a1a1aa;
+        color: #c4b5fd;
         margin: 0;
       }
 
@@ -145,7 +149,7 @@
 
       .filtro-mes label {
         font-size: 12px;
-        color: #a1a1aa;
+        color: #c4b5fd;
       }
 
       .filtro-mes input[type="month"] {
@@ -162,8 +166,8 @@
         height: 36px;
         padding: 0 14px;
         border-radius: 8px;
-        border: 1px solid #3f3f46;
-        background: #181720;
+        border: 1px solid rgba(168, 85, 247, 0.45);
+        background: rgba(21, 17, 34, 0.92);
         color: #f4f4f5;
         font-size: 13px;
         font-weight: 600;
@@ -171,7 +175,8 @@
       }
 
       .banco-btn:hover {
-        background: #242230;
+        background: #201936;
+        border-color: #a855f7;
       }
 
       .banco-grid-principal {
@@ -183,11 +188,12 @@
 
       .banco-card {
         width: 100%;
-        background: rgba(16, 15, 22, 0.94);
-        border: 1px solid rgba(161, 161, 170, 0.22);
+        background: rgba(18, 15, 29, 0.92);
+        border: 1px solid rgba(168, 85, 247, 0.4);
         border-radius: 14px;
         padding: 20px 22px;
         box-sizing: border-box;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       }
 
       .banco-card-titulo {
@@ -207,7 +213,7 @@
       }
 
       .banco-valor-destaque { color: #ffffff; }
-      .banco-valor-positivo { color: #22c55e; }
+      .banco-valor-positivo { color: #4ade80; }
       .banco-valor-negativo { color: #f87171; }
 
       .banco-subvalores {
@@ -215,7 +221,7 @@
         flex-wrap: wrap;
         gap: 18px;
         font-size: 13px;
-        color: #a1a1aa;
+        color: #b8b2cc;
       }
 
       .banco-subvalores strong {
@@ -224,7 +230,7 @@
 
       .banco-card-nota {
         font-size: 12px;
-        color: #a1a1aa;
+        color: #b8b2cc;
         margin: 0;
       }
 
@@ -238,26 +244,57 @@
       .banco-cartoes-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        gap: 16px;
+        align-items: start;
       }
 
       .banco-cartao-item {
-        background: rgba(10, 9, 14, 0.88);
-        border: 1px solid rgba(161, 161, 170, 0.16);
-        border-radius: 10px;
-        padding: 14px 16px;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.586 / 1;
+        background-color: rgba(10, 9, 14, 0.92);
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 14px;
+        padding: 0;
+        overflow: hidden;
+        box-sizing: border-box;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       }
 
-      .banco-cartao-item span {
+      .banco-cartao-st {
+        background-image: url("cartao-st.webp");
+      }
+
+      .banco-cartao-pp {
+        background-image: url("cartao-pp.webp");
+      }
+
+      .banco-cartao-mp {
+        background-image: url("cartao-mp.webp");
+      }
+
+      .banco-cartao-conteudo {
+        position: absolute;
+        left: 20%;
+        top: 53%;
+        transform: translateX(-50%);
+        z-index: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .banco-cartao-valor {
         display: block;
-        font-size: 12px;
-        color: #a1a1aa;
-        margin-bottom: 6px;
-      }
-
-      .banco-cartao-item strong {
-        font-size: 20px;
-        margin-bottom: 0;
+        font-size: clamp(12px, 1.25vw, 17px);
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
       }
 
       @media (max-width: 820px) {
@@ -273,6 +310,10 @@
         .banco-grid-principal,
         .banco-cartoes-grid {
           grid-template-columns: 1fr;
+        }
+
+        .banco-cartao-valor {
+          font-size: 16px;
         }
       }
     `;
@@ -317,12 +358,45 @@
   }
 
   function pertenceContaAtiva(chave, accId) {
-    if (!accId) return true;
     const chaveLower = String(chave).toLowerCase();
+    if (!accId) return true;
     if (chaveLower.includes('__')) {
-      return chaveLower.includes(accId);
+      return chaveLower.endsWith(`__${accId}`) || chaveLower.includes(`__${accId}__`);
     }
-    return true;
+    if (chaveLower.startsWith(`${accId}_`) || chaveLower.startsWith(`${accId}:`)) {
+      return true;
+    }
+    const temOutroPrefixoDeConta =
+      chaveLower.includes('minhas_financas_') || chaveLower.includes('yggdrasil_');
+    return !temOutroPrefixoDeConta;
+  }
+
+  function assinaturaItem(item) {
+    if (!item || typeof item !== 'object') return '';
+    if (item.id !== undefined && item.id !== null && String(item.id).trim() !== '') {
+      return `id:${String(item.id)}`;
+    }
+    const data = String(item.data || item.mesReferencia || item.mes || '');
+    const tipo = String(item.tipo || item.classe || '');
+    const bancoOuCartao = String(item.banco || item.cartao || item.formaPagamento || '');
+    const desc = String(item.descricao || item.compra || item.titulo || item.nome || '');
+    const valor = Number(item.valor ?? item.quantia ?? item.parcela ?? 0) || 0;
+    return `${data}|${tipo}|${bancoOuCartao}|${desc}|${valor.toFixed(2)}`;
+  }
+
+  function deduplicarItens(lista) {
+    const vistos = new Set();
+    const unicos = [];
+
+    lista.forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      const chaveUnica = assinaturaItem(item);
+      if (chaveUnica && vistos.has(chaveUnica)) return;
+      if (chaveUnica) vistos.add(chaveUnica);
+      unicos.push(item);
+    });
+
+    return unicos;
   }
 
   function coletarItensPorChaveExataOuTermo(termos) {
@@ -346,7 +420,7 @@
       }
     }
 
-    return encontrados;
+    return deduplicarItens(encontrados);
   }
 
   function extrairAnoMes(item) {
@@ -372,7 +446,7 @@
 
   function calcularSaldoDevedorEmprestimos() {
     const accId = obterAccountId();
-    let saldoDevedor = 0;
+    const emprestimosRaw = [];
 
     for (let i = 0; i < localStorage.length; i++) {
       const chave = localStorage.key(i);
@@ -383,23 +457,27 @@
       if (!pertenceContaAtiva(chave, accId)) continue;
 
       const dado = lerJsonSeguro(chave);
-      const lista = Array.isArray(dado) ? dado : dado && typeof dado === 'object' ? [dado] : [];
-
-      lista.forEach((emp) => {
-        if (!emp || typeof emp !== 'object') return;
-
-        if (Array.isArray(emp.parcelas) && emp.parcelas.length > 0) {
-          const somaAbertas = emp.parcelas.reduce((acc, p) => {
-            if (!p || p.paga === true) return acc;
-            return acc + (Math.abs(Number(p.valor ?? 0)) || 0);
-          }, 0);
-          saldoDevedor += somaAbertas;
-        } else {
-          const totalEmp = Number(emp.saldoDevedor ?? emp.valorTotal ?? emp.valor ?? 0) || 0;
-          saldoDevedor += Math.abs(totalEmp);
-        }
-      });
+      if (Array.isArray(dado)) emprestimosRaw.push(...dado);
+      else if (dado && typeof dado === 'object') emprestimosRaw.push(dado);
     }
+
+    const lista = deduplicarItens(emprestimosRaw);
+    let saldoDevedor = 0;
+
+    lista.forEach((emp) => {
+      if (!emp || typeof emp !== 'object') return;
+
+      if (Array.isArray(emp.parcelas) && emp.parcelas.length > 0) {
+        const somaAbertas = emp.parcelas.reduce((acc, p) => {
+          if (!p || p.paga === true) return acc;
+          return acc + (Math.abs(Number(p.valor ?? 0)) || 0);
+        }, 0);
+        saldoDevedor += somaAbertas;
+      } else {
+        const totalEmp = Number(emp.saldoDevedor ?? emp.valorTotal ?? emp.valor ?? 0) || 0;
+        saldoDevedor += Math.abs(totalEmp);
+      }
+    });
 
     return saldoDevedor;
   }
@@ -465,7 +543,8 @@
       }
     }
 
-    const lancamentos = filtrarPorMes(outrosItensRaw, mesSel);
+    const lancamentosUnicos = deduplicarItens(outrosItensRaw);
+    const lancamentos = filtrarPorMes(lancamentosUnicos, mesSel);
 
     let devoCartao = 0;
     let cartaoST = 0;
@@ -481,14 +560,15 @@
       ).toLowerCase();
       const valor = Math.abs(Number(item.valor ?? item.quantia ?? item.parcela ?? 0) || 0);
 
+      const ehST = cartao.includes('st') || cartao.includes('7250');
+      const ehPP = cartao.includes('pp') || cartao.includes('3023');
+      const ehMP = cartao.includes('mp') || cartao.includes('2967');
+
       const temCartao =
+        ehST ||
+        ehPP ||
+        ehMP ||
         Boolean(item.cartao) ||
-        cartao.includes('st') ||
-        cartao.includes('pp') ||
-        cartao.includes('mp') ||
-        cartao.includes('7250') ||
-        cartao.includes('3023') ||
-        cartao.includes('2967') ||
         classe.includes('cartao') ||
         classe.includes('crédito') ||
         classe.includes('credito') ||
@@ -499,30 +579,29 @@
       if (temCartao) {
         devoCartao += valor;
 
-        if (cartao.includes('st') || cartao.includes('7250')) {
-          cartaoST += valor;
-        } else if (cartao.includes('pp') || cartao.includes('3023')) {
-          cartaoPP += valor;
-        } else if (cartao.includes('mp') || cartao.includes('2967')) {
-          cartaoMP += valor;
-        }
+        if (ehST) cartaoST += valor;
+        else if (ehPP) cartaoPP += valor;
+        else if (ehMP) cartaoMP += valor;
       }
     });
 
     const devoEmprestimos = calcularSaldoDevedorEmprestimos();
     const totalAplicado = picpayAplicado + recargapayAplicado;
     const rendimentoTotal = picpayRendimento + recargapayRendimento;
+    const valorTotal = totalAplicado + rendimentoTotal;
+    const totalPicpay = picpayAplicado + picpayRendimento;
+    const totalRecargapay = recargapayAplicado + recargapayRendimento;
     const totalDevo = devoCartao + devoEmprestimos;
-    const posicaoLiquida = totalAplicado - totalDevo;
+    const posicaoLiquida = valorTotal - totalDevo;
 
     const definirTexto = (id, texto) => {
       const el = document.getElementById(id);
       if (el) el.textContent = texto;
     };
 
-    definirTexto('banco-total-aplicado', formatarMoeda(totalAplicado));
-    definirTexto('banco-aplicado-picpay', formatarMoeda(picpayAplicado));
-    definirTexto('banco-aplicado-recargapay', formatarMoeda(recargapayAplicado));
+    definirTexto('banco-total-aplicado', formatarMoeda(valorTotal));
+    definirTexto('banco-aplicado-picpay', formatarMoeda(totalPicpay));
+    definirTexto('banco-aplicado-recargapay', formatarMoeda(totalRecargapay));
 
     definirTexto('banco-rendimento-total', formatarMoeda(rendimentoTotal, true));
     definirTexto('banco-rendimento-picpay', formatarMoeda(picpayRendimento, true));

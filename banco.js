@@ -19,7 +19,6 @@
       currency: 'BRL'
     });
     if (num < 0) return `- ${absFormatado}`;
-    if (comSinalPositivo && num > 0) return `+ ${absFormatado}`;
     if (comSinalPositivo) return `+ ${absFormatado}`;
     return absFormatado;
   }
@@ -76,14 +75,10 @@
     if (!Array.isArray(lista)) return [];
     if (!mesSelecionado) return lista;
 
-    const filtrados = lista.filter((item) => {
+    return lista.filter((item) => {
       const ym = extrairAnoMes(item);
       return !ym || ym === mesSelecionado;
     });
-
-    return filtrados.length > 0 || !lista.some((i) => extrairAnoMes(i))
-      ? filtrados
-      : [];
   }
 
   function calcularTotaisBanco() {
@@ -185,8 +180,8 @@
     document.getElementById('banco-aplicado-recargapay').textContent = formatarMoeda(recargapayAplicado);
 
     document.getElementById('banco-rendimento-total').textContent = formatarMoeda(rendimentoTotal, true);
-    document.getElementById('banco-rendimento-picpay').textContent = formatarMoeda(rendimentoTotal ? picpayRendimento : 0, true);
-    document.getElementById('banco-rendimento-recargapay').textContent = formatarMoeda(rendimentoTotal ? recargapayRendimento : 0, true);
+    document.getElementById('banco-rendimento-picpay').textContent = formatarMoeda(picpayRendimento, true);
+    document.getElementById('banco-rendimento-recargapay').textContent = formatarMoeda(recargapayRendimento, true);
 
     document.getElementById('banco-total-devo').textContent = formatarMoeda(totalDevo);
     document.getElementById('banco-devo-cartao').textContent = formatarMoeda(devoCartao);

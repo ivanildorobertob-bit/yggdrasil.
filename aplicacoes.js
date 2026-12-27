@@ -7,9 +7,14 @@ const inputRendeuDia = document.getElementById('rendeu-dia');
 const inputDataRendimento = document.getElementById('data-rendimento');
 
 const filtroMes = document.getElementById('filtro-mes');
+const filtroBanco = document.getElementById('filtro-banco');
 const btnMesAtual = document.getElementById('btn-mes-atual');
 const btnVoltar = document.getElementById('btn-voltar');
 const legendaMes = document.getElementById('legenda-mes');
+
+const valorTotalGeralEl = document.getElementById('valor-total-geral');
+const totalPicpayEl = document.getElementById('total-picpay');
+const totalRecargapayEl = document.getElementById('total-recargapay');
 
 const totalAplicadoEl = document.getElementById('total-aplicado');
 const saldoPicpayEl = document.getElementById('saldo-picpay');
@@ -107,6 +112,8 @@ function salvarLancamentos() {
 
 function atualizarResumoELista() {
   const mesSelecionado = filtroMes ? filtroMes.value : '';
+  const bancoSelecionado = filtroBanco ? filtroBanco.value : 'todos';
+
   if (legendaMes) {
     legendaMes.textContent = formatarLegendaMes(mesSelecionado);
   }
@@ -137,6 +144,13 @@ function atualizarResumoELista() {
 
   const totalAplicado = saldoPicpay + saldoRecargapay;
   const rendimentoTotal = rendPicpay + rendRecargapay;
+  const valorTotalGeral = totalAplicado + rendimentoTotal;
+  const totalPicpay = saldoPicpay + rendPicpay;
+  const totalRecargapay = saldoRecargapay + rendRecargapay;
+
+  if (valorTotalGeralEl) valorTotalGeralEl.textContent = formatarMoeda(valorTotalGeral);
+  if (totalPicpayEl) totalPicpayEl.textContent = formatarMoeda(totalPicpay);
+  if (totalRecargapayEl) totalRecargapayEl.textContent = formatarMoeda(totalRecargapay);
 
   if (totalAplicadoEl) totalAplicadoEl.textContent = formatarMoeda(totalAplicado);
   if (saldoPicpayEl) saldoPicpayEl.textContent = formatarMoeda(saldoPicpay);
@@ -148,8 +162,10 @@ function atualizarResumoELista() {
   if (rendimentoMesEl) rendimentoMesEl.textContent = `No mês: ${formatarSinalMoeda(rendNoMes)}`;
 
   const itensFiltrados = lancamentos.filter((item) => {
-    if (!mesSelecionado) return true;
-    return obterMesDeData(item.data) === mesSelecionado;
+    const passaMes = !mesSelecionado || obterMesDeData(item.data) === mesSelecionado;
+    const bancoItem = item.banco === 'RecargaPay' ? 'RecargaPay' : 'PicPay';
+    const passaBanco = bancoSelecionado === 'todos' || bancoItem === bancoSelecionado;
+    return passaMes && passaBanco;
   });
 
   itensFiltrados.sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
@@ -160,7 +176,7 @@ function atualizarResumoELista() {
   if (itensFiltrados.length === 0) {
     const vazio = document.createElement('li');
     vazio.className = 'item-vazio';
-    vazio.textContent = 'Nenhum lançamento registrado para o período selecionado.';
+    vazio.textContent = 'Nenhum lançamento registrado para o filtro selecionado.';
     listaRendimentos.appendChild(vazio);
     return;
   }
@@ -213,6 +229,10 @@ function fecharModalEdicao() {
 if (filtroMes) {
   filtroMes.value = obterMesAtual();
   filtroMes.addEventListener('change', atualizarResumoELista);
+}
+
+if (filtroBanco) {
+  filtroBanco.addEventListener('change', atualizarResumoELista);
 }
 
 if (btnMesAtual && filtroMes) {
