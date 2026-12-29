@@ -14,14 +14,14 @@
         <div class="avatar-circulo">
           <img
             id="foto-perfil-img"
-            src=""
+            src="foto-perfil.jpeg"
             alt=""
             class="avatar-img"
           >
-          <span id="avatar-iniciais" class="avatar-iniciais">US</span>
+          <span id="avatar-iniciais" class="avatar-iniciais">IV</span>
         </div>
         <div>
-          <h1 id="titulo-boas-vindas">Olá, Usuário</h1>
+          <h1>Olá, Ivan</h1>
           <p>Escolha por onde começar.</p>
         </div>
       </div>
@@ -109,5 +109,87 @@
   <script src="armazenamento-conta.js"></script>
   <script src="menu-lateral.js"></script>
   <script src="painel.js"></script>
+  <script>
+    (function () {
+      const CHAVE_CONTA_ATIVA = 'minhas_financas_conta_ativa_v1';
+      const DOC_PERFIL_NUVEM = 'perfil_usuario';
+
+      const imgPerfil = document.getElementById('foto-perfil-img');
+      const iniciaisEl = document.getElementById('avatar-iniciais');
+      const tituloSaudacao = document.querySelector('.perfil-usuario h1');
+
+      function gerarIniciais(texto) {
+        const limpo = String(texto || 'IV').trim();
+        if (!limpo) return 'IV';
+        const partes = limpo.split(/\s+/);
+        if (partes.length >= 2) {
+          return (partes[0][0] + partes[1][0]).toUpperCase();
+        }
+        return limpo.slice(0, 2).toUpperCase();
+      }
+
+      function aplicarPerfilNaTela(perfil) {
+        const apelido = (perfil && (perfil.apelido || perfil.nomeExibicao || perfil.nome || perfil.login)) || 'Ivan';
+
+        if (tituloSaudacao) {
+          tituloSaudacao.textContent = 'Olá, ' + apelido;
+        }
+
+        if (iniciaisEl) {
+          iniciaisEl.textContent = gerarIniciais(apelido);
+        }
+
+        if (imgPerfil && iniciaisEl) {
+          function mostrarIniciais() {
+            imgPerfil.style.display = 'none';
+            iniciaisEl.style.display = 'flex';
+          }
+
+          if (perfil && perfil.foto) {
+            imgPerfil.src = perfil.foto;
+            imgPerfil.style.display = 'block';
+            iniciaisEl.style.display = 'none';
+          } else {
+            imgPerfil.removeAttribute('src');
+            mostrarIniciais();
+          }
+
+          imgPerfil.onerror = mostrarIniciais;
+        }
+      }
+
+      function lerLocal() {
+        try {
+          return JSON.parse(localStorage.getItem(CHAVE_CONTA_ATIVA) || '{}') || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      aplicarPerfilNaTela(lerLocal());
+
+      if (window.ArmazenamentoConta && typeof window.ArmazenamentoConta.puxarDaNuvem === 'function') {
+        window.ArmazenamentoConta.puxarDaNuvem(DOC_PERFIL_NUVEM, null).then(function (remoto) {
+          if (remoto && typeof remoto === 'object') {
+            const local = lerLocal();
+            const mesclado = Object.assign({}, local, remoto);
+            localStorage.setItem(CHAVE_CONTA_ATIVA, JSON.stringify(mesclado));
+            aplicarPerfilNaTela(mesclado);
+          }
+        }).catch(function () {});
+      }
+
+      const btnSair = document.getElementById('btn-sair');
+      if (btnSair) {
+        btnSair.addEventListener('click', function () {
+          if (window.ArmazenamentoConta && typeof window.ArmazenamentoConta.sairParaLogin === 'function') {
+            window.ArmazenamentoConta.sairParaLogin('login.html');
+          } else {
+            window.location.href = 'login.html';
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
