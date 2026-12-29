@@ -80,6 +80,32 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.menu-item-rodape {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.menu-item-rodape .menu-item-link {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3f4f6;
+  border-radius: 14px;
+}
+
+.menu-item-rodape .menu-item-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.menu-item-rodape .menu-icone svg {
+  width: 24px;
+  height: 24px;
 }
 
 .menu-item-link {
