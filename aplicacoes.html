@@ -27,7 +27,7 @@
       </div>
     </header>
 
-    <!-- Resumo: Valor Total, Total Aplicado e Rendimento Total -->
+    <!-- Resumo: Valor Total, Total Aplicado, Rendimento Total e Rendimento do Dia Mais Recente -->
     <section class="grid-resumo">
       <div class="card-resumo card-destaque-total">
         <span class="label-resumo">Valor Total</span>
@@ -56,6 +56,16 @@
           <span class="banco-pill">RecargaPay: <strong id="rendimento-recargapay">+ R$ 0,00</strong></span>
         </div>
         <small id="rendimento-mes" class="sub-resumo">No mês: + R$ 0,00</small>
+      </div>
+
+      <div class="card-resumo">
+        <span class="label-resumo">Rendimento do Dia</span>
+        <strong id="rendimento-dia-recente" class="valor-resumo destaque-verde">+ R$ 0,00</strong>
+        <div class="divisao-bancos">
+          <span class="banco-pill">PicPay: <strong id="rendimento-dia-picpay">+ R$ 0,00</strong></span>
+          <span class="banco-pill">RecargaPay: <strong id="rendimento-dia-recargapay">+ R$ 0,00</strong></span>
+        </div>
+        <small id="data-rendimento-recente" class="sub-resumo">Data mais recente: —</small>
       </div>
     </section>
 

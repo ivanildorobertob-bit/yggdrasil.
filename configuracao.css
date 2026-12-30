@@ -8,10 +8,10 @@
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.35), transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(88, 28, 135, 0.45), transparent 50%),
-    #0b0912;
-  color: #f3f4f6;
+    radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.28), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(88, 28, 135, 0.38), transparent 50%),
+    #09070f;
+  color: #f5f3ff;
   padding: 48px 24px;
 }
 
@@ -48,34 +48,34 @@ body {
   gap: 18px;
   width: 100%;
   text-align: left;
-  background: rgba(18, 15, 29, 0.92);
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: rgba(15, 11, 24, 0.94);
+  border: 1px solid rgba(168, 85, 247, 0.42);
   border-radius: 18px;
   padding: 20px 22px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(8px);
   cursor: pointer;
-  color: #f3f4f6;
+  color: #f5f3ff;
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .card-config:hover {
   transform: translateY(-2px);
-  border-color: #a855f7;
-  background: rgba(25, 20, 42, 0.96);
+  border-color: #c084fc;
+  background: rgba(24, 17, 38, 0.98);
 }
 
 .card-config.ativo {
   border-color: #c084fc;
-  background: linear-gradient(135deg, rgba(126, 34, 206, 0.28), rgba(25, 20, 42, 0.96));
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.32), rgba(24, 17, 38, 0.98));
 }
 
 .icone-config {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #151122;
-  border: 1px solid #2e2640;
+  background: #120d1d;
+  border: 1px solid #2e2046;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -102,16 +102,16 @@ body {
 
 .texto-config span {
   font-size: 13px;
-  color: #b8b2cc;
+  color: #c4b5fd;
 }
 
 .painel-aba {
   display: none;
-  background: rgba(18, 15, 29, 0.92);
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(15, 11, 24, 0.94);
+  border: 1px solid rgba(168, 85, 247, 0.42);
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
 .painel-aba.ativo {
@@ -127,7 +127,7 @@ body {
 
 .subtitulo-aba {
   font-size: 14px;
-  color: #b8b2cc;
+  color: #c4b5fd;
   margin-bottom: 18px;
 }
 
@@ -161,8 +161,8 @@ body {
 }
 
 .bloco-perfil {
-  background: #141022;
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: #120d1d;
+  border: 1px solid rgba(168, 85, 247, 0.32);
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -178,7 +178,7 @@ body {
 
 .desc-bloco {
   font-size: 13px;
-  color: #b8b2cc;
+  color: #c4b5fd;
   margin-bottom: 4px;
 }
 
@@ -194,9 +194,9 @@ body {
   width: 100%;
   padding: 11px 13px;
   border-radius: 10px;
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  background: #0e0b18;
-  color: #f3f4f6;
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  background: #0b0812;
+  color: #f5f3ff;
   font-size: 14px;
   outline: none;
   transition: border-color 0.16s ease;
@@ -204,7 +204,7 @@ body {
 
 .bloco-perfil input[type="text"]:focus,
 .bloco-perfil input[type="password"]:focus {
-  border-color: #a855f7;
+  border-color: #c084fc;
 }
 
 .btn-salvar {
@@ -222,7 +222,7 @@ body {
 }
 
 .btn-salvar:hover {
-  opacity: 0.92;
+  opacity: 0.94;
   transform: translateY(-1px);
 }
 
